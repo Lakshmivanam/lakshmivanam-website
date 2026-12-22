@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f6f1e7;
+    color: #23201c;
+  }
+
+  body {
+    @apply bg-plaster text-ink font-sans antialiased selection:bg-forest/15 selection:text-forest-deep;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-medium text-plaster transition-colors hover:bg-forest-deep focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-terracotta {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-medium text-plaster transition-colors hover:bg-terracotta-deep focus-visible:outline-terracotta disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/35 bg-transparent px-6 py-3 text-sm font-medium text-forest transition-colors hover:border-forest hover:bg-forest/5;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-plaster/55 bg-plaster/10 px-6 py-3 text-sm font-medium text-plaster backdrop-blur-sm transition-colors hover:border-plaster hover:bg-plaster/20;
+  }
+
+  .field-label {
+    @apply block text-xs font-medium uppercase tracking-[0.12em] text-ink-muted;
+  }
+
+  .field-input {
+    @apply mt-1.5 w-full rounded-xl border border-plaster-stone bg-white/85 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/15;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-terracotta;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
